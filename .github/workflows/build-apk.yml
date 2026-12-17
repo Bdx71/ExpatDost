@@ -1,4 +1,4 @@
-name: Build ExpatDost v1
+name: Build ExpatDost v2
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -11,14 +11,14 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Unpack source ZIP if present
         run: |
-          if [ -f ExpatDost-v1.zip ]; then unzip -o ExpatDost-v1.zip; fi
+          if [ -f ExpatDost-v2.zip ]; then unzip -o ExpatDost-v1.zip; fi
           ls -la
           test -d ExpatDost/app
       - run: gradle assembleDebug --stacktrace
         working-directory: ExpatDost
       - uses: actions/upload-artifact@v4
         with:
-          name: ExpatDost-v1-apk
+          name: ExpatDost-v2-apk
           path: ExpatDost/app/build/outputs/apk/debug/app-debug.apk
   emulator-test:
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Unpack source ZIP if present
         run: |
-          if [ -f ExpatDost-v1.zip ]; then unzip -o ExpatDost-v1.zip; fi
+          if [ -f ExpatDost-v2.zip ]; then unzip -o ExpatDost-v1.zip; fi
           test -d ExpatDost/app
       - name: Enable KVM
         run: |
