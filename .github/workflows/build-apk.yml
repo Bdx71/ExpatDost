@@ -11,7 +11,7 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Unpack source ZIP if present
         run: |
-          if [ -f ExpatDost-v2.zip ]; then unzip -o ExpatDost-v1.zip; fi
+          if [ -f ExpatDost-v2.zip ]; then unzip -o ExpatDost-v2.zip; fi
           ls -la
           test -d ExpatDost/app
       - run: gradle assembleDebug --stacktrace
@@ -30,7 +30,7 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Unpack source ZIP if present
         run: |
-          if [ -f ExpatDost-v2.zip ]; then unzip -o ExpatDost-v1.zip; fi
+          if [ -f ExpatDost-v2.zip ]; then unzip -o ExpatDost-v2.zip; fi
           test -d ExpatDost/app
       - name: Enable KVM
         run: |
